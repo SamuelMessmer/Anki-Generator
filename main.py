@@ -2,11 +2,13 @@
 Anki Deck Generator from JSON
 
 This script converts JSON files (typically from LLM outputs) into Anki deck packages (.apkg).
-It supports subdeck hierarchies and automatically cleans markdown code blocks.
+It supports subdeck hierarchies, automatically cleans markdown code blocks,
+and generates dynamic output filenames based on input.
 """
 
 import json
 import sys
+from pathlib import Path  
 from typing import Dict, List
 import genanki
 import random
@@ -159,11 +161,16 @@ class AnkiDeckGenerator:
 
 
 def main():
-    """Entry point for the script."""
-    input_file = sys.argv[1] if len(sys.argv) > 1 else "cards.json"
+    input_arg = sys.argv[1] if len(sys.argv) > 1 else "cards.json"
+    input_path = Path(input_arg)
     
+    # 3. Generate output name: "filename" -> "filename_deck.apkg"
+    # .stem returns file name without file type
+    output_filename = f"{input_path.stem}_deck.apkg"
     generator = AnkiDeckGenerator()
-    generator.generate(input_file)
+
+    # convert input_path back to string for open() compatibility
+    generator.generate(str(input_path), output_filename)
 
 
 if __name__ == "__main__":

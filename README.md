@@ -8,6 +8,7 @@ A Python tool that converts JSON files into Anki deck packages (.apkg). Designed
 - 🌳 **Subdeck Support**: Automatically creates hierarchical deck structures
 - 🤖 **LLM-Friendly**: Strips markdown code blocks (```json```) automatically
 - 🏷️ **Tag Support**: Preserves tags for better card organization
+- 📦 **Smart Naming**: Automatically generates output filenames based on input (e.g., `biology.json` → `biology_deck.apkg`)
 - 🎯 **Simple Import**: Double-click the .apkg file to import into Anki
 
 ## Installation
@@ -41,15 +42,18 @@ pip install genanki
 python main.py cards.json
 ```
 
-3. Import the generated `anki_deck.apkg` file into Anki by double-clicking it
+3. Import the generated `cards_deck.apkg` file into Anki by double-clicking it
 
-### Custom Input/Output Files
+### Custom Input Files
 
 ```bash
 python main.py my_custom_input.json
 ```
 
-The output file will always be named `anki_deck.apkg` by default.
+The output file is automatically named based on your input file. For example:
+- `anatomy_cards.json` → `anatomy_cards_deck.apkg`
+- `biology.json` → `biology_deck.apkg`
+- `flashcards.json` → `flashcards_deck.apkg`
 
 ## JSON Format
 
@@ -227,9 +231,11 @@ Copy the JSON response to a file (e.g., `photosynthesis.json`)
 python main.py photosynthesis.json
 ```
 
+This will generate `photosynthesis_deck.apkg`.
+
 ### 4. Import to Anki
 
-Double-click `anki_deck.apkg` or use Anki's File → Import feature
+Double-click `photosynthesis_deck.apkg` or use Anki's File → Import feature
 
 ## Error Handling
 
